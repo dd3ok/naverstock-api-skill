@@ -15,6 +15,14 @@
 
 ## 국내 주식
 
+종목 식별만 필요하면 부가 섹션을 끄면 됩니다. 아래 명령은 공개 KRX 상세 요청 한 건을 보내며, 응답의 `detail.itemcode`와 `detail.itemname`을 함께 확인합니다. 기본 요약은 상세·시장 구분·컨센서스·폴링을 각각 요청합니다.
+
+```bash
+python3 scripts/stock_summary.py --code 000660 --no-include-sosok --no-include-consensus --no-include-polling
+```
+
+2026-12-01 KST에 이 명령이 `000660`과 `SK하이닉스`를 반환했습니다. Ego의 가격 화면에서도 두 값이 함께 표시됐습니다. 같은 주소를 연 Codex 내장 브라우저는 네이버페이 금융 약관 동의 화면으로 이동했습니다. 이 경우 UI 조회를 중단하고 API에서 얻은 결과에는 그 출처를 따로 표시합니다. [SK하이닉스 가격 화면](https://stock.naver.com/domestic/stock/000660/price)
+
 ```bash
 python3 scripts/stock_summary.py --code 005930
 python3 scripts/stock_summary.py --code 005930 --include-industry

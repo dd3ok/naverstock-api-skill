@@ -56,6 +56,8 @@ description: Read public, read-only Naver Stock (네이버증권/Npay) quotes, c
 
 ## 기본 절차
 
+국내 종목명·코드만 확인할 때는 [종목 식별 1회 조회](references/script-cookbook.md#국내-주식)를 사용하세요. 브라우저에서 금융 약관 화면으로 이동하면 해당 세션의 UI 결과는 미확인으로 기록하세요.
+
 1. 페이지와 상품 식별자를 확인하세요. 국내 `itemCode`는 `005930`, `0193W0` 같은 ASCII 영숫자 6자리이며 기존 숫자 코드의 `A005930` 입력도 지원합니다. 지수는 `KOSPI`, 코인 폴링은 `BTC_KRW_UPBIT` 같은 `fqnfTicker`, 뉴스·프로필은 `BTC`를 사용합니다. 코드 형식만으로 상품별 API 지원을 가정하지 마세요.
 2. 라우팅 표에서 번들 스크립트를 고르고 아래 스크립트 사용 절차에 따라 `--help`와 필요한 도메인 계약을 확인하세요. 번들 밖의 호출은 [API 카탈로그](references/api-catalog.md)의 상태·공통 계약도 확인하세요.
 3. 필요한 범위만 조회하세요. 페이징·enum·응답 해석이 필요하면 [응답 참고](references/response-notes.md)를 읽으세요. 화면의 `?page=`와 API의 `page`, `index`, `startIdx`, cursor를 같은 값으로 가정하지 마세요.

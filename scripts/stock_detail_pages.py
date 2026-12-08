@@ -272,7 +272,10 @@ def fetch_etf_detail(args: argparse.Namespace) -> Any:
 
 
 def add_code(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--code", required=True, help="Six-digit domestic stock code, with or without leading A")
+    parser.add_argument(
+        "--code", required=True,
+        help="Six-character domestic item code, e.g. 005930 or 0193W0 (also accepts A005930)",
+    )
 
 
 def main() -> None:
